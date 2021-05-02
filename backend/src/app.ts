@@ -8,6 +8,8 @@ import { env } from "./config/env.js";
 import { authRouter } from "./routes/auth.js";
 import { employeesRouter } from "./routes/employees.js";
 import { leavesRouter } from "./routes/leaves.js";
+import { payrollRouter } from "./routes/payroll.js";
+import { attendanceRouter } from "./routes/attendance.js";
 
 export function createApp(): express.Express {
   const app = express();
@@ -32,6 +34,8 @@ export function createApp(): express.Express {
   app.use("/api/auth", authRouter);
   app.use("/api/employees", employeesRouter);
   app.use("/api/leaves", leavesRouter);
+  app.use("/api/payroll", payrollRouter);
+  app.use("/api/attendance", attendanceRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Not found" });
