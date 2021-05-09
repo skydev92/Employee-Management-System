@@ -10,6 +10,9 @@ import { employeesRouter } from "./routes/employees.js";
 import { leavesRouter } from "./routes/leaves.js";
 import { payrollRouter } from "./routes/payroll.js";
 import { attendanceRouter } from "./routes/attendance.js";
+import { onboardingRouter } from "./routes/onboarding.js";
+import { reviewsRouter } from "./routes/reviews.js";
+import { auditRouter } from "./routes/audit.js";
 
 export function createApp(): express.Express {
   const app = express();
@@ -36,6 +39,9 @@ export function createApp(): express.Express {
   app.use("/api/leaves", leavesRouter);
   app.use("/api/payroll", payrollRouter);
   app.use("/api/attendance", attendanceRouter);
+  app.use("/api/onboarding", onboardingRouter);
+  app.use("/api/reviews", reviewsRouter);
+  app.use("/api/audit", auditRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Not found" });
