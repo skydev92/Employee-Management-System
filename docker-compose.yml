@@ -1,0 +1,43 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      MONGO_URI: mongodb://mongo:27017/ems
+      JWT_ACCESS_SECRET: dev-access-secret-change-me-32chars-min
+      JWT_REFRESH_SECRET: dev-refresh-secret-change-me-32chars-min
+      ACCESS_TOKEN_TTL: 15m
+      REFRESH_TOKEN_TTL: 7d
+      CORS_ORIGIN: http://localhost:3000
+      NODE_ENV: development
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      BACKEND_URL: http://backend:4000
+      NODE_ENV: production
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
